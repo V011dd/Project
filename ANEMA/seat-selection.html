@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Kursi - ANEMA</title>
+    <link rel="stylesheet" href="/ANEMA/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <style>
+        .seat-selection-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .booking-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2em;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .seat-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .booking-info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .seat-selection-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .screen-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .screen {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 100px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+            transform: perspective(100px) rotateX(10deg);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .screen-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .seats-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .seat-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .row-label {
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            font-size: 1em;
+        }
+
+        .row-label.vip {
+            color: #ff6b6b;
+        }
+
+        .seat {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        /* Seat States */
+        .seat.available {
+            background: #28a745;
+            border-color: #1e7e34;
+            color: white;
+        }
+
+        .seat.available:hover {
+            background: #218838;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .seat.selected {
+            background: #ffc107;
+            border-color: #e0a800;
+            color: #212529;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .seat.occupied {
+            background: #dc3545;
+            border-color: #c82333;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .seat.vip {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-color: #ff4757;
+            color: white;
+        }
+
+        .seat.vip.available:hover {
+            background: linear-gradient(135deg, #ff4757, #e84118);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .seat.space {
+            width: 45px;
+            height: 45px;
+            background: transparent;
+            border: none;
+            cursor: default;
+        }
+
+        .aisle-label {
+            width: 60px;
+            text-align: center;
+            color: #666;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* Seat Legend */
+        .seat-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-item .seat {
+            width: 25px;
+            height: 25px;
+            cursor: default;
+        }
+
+        .legend-item span {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Selected Seats Info */
+        .selected-seats-info {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .selected-seats-info h3 {
+            margin-bottom: 20px;
+            color: #1976d2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .selected-seats-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            min-height: 50px;
+            align-items: center;
+        }
+
+        .selected-seat-badge {
+            background: #2196f3;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .selected-seat-badge .remove-seat {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .selected-seat-badge .remove-seat:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .price-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #bbdefb;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-label {
+            color: #666;
+        }
+
+        .price-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .price-total {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2196f3;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #6c757d;
+            color: #6c757d;
+        }
+
+        .btn-outline:hover {
+            background: #6c757d;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #e55a50;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .seat {
+                width: 35px;
+                height: 35px;
+                font-size: 0.7em;
+            }
+
+            .seat.space {
+                width: 35px;
+                height: 35px;
+            }
+
+            .row-label {
+                width: 30px;
+            }
+
+            .screen {
+                padding: 15px 60px;
+                font-size: 1em;
+            }
+
+            .seats-layout {
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .seat-row {
+                gap: 8px;
+            }
+
+            .seat-legend {
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* VIP Section Styling */
+        .vip-section {
+            background: linear-gradient(135deg, #fff5f5, #ffecec);
+            border: 2px dashed #ff6b6b;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .vip-section .row-label {
+            color: #ff6b6b;
+        }
+
+        .vip-notice {
+            text-align: center;
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .notification.success {
+            background: #28a745;
+        }
+
+        .notification.warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .notification.error {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="seat-selection-page">
+        <!-- Header -->
+        <header class="booking-header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>ANEMA</h1>
+                    <span>Pemilihan Kursi</span>
+                </div>
+                <div class="header-actions">
+                    <a href="booking.html" class="btn-secondary">⬅️ Kembali</a>
+                    <a href="/ANEMA/index.html" class="btn-secondary">🏠 Home</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="seat-container">
+            <!-- Booking Information -->
+            <div class="booking-info-card">
+                <h2 style="margin-bottom: 20px; color: #333;">Detail Pemilihan Kursi</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Film</span>
+                        <span class="info-value" id="bookingMovie">Avatar: The Way of Water</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Bioskop</span>
+                        <span class="info-value" id="bookingCinema">ANEMA Plaza Senayan</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tanggal & Jam</span>
+                        <span class="info-value" id="bookingDateTime">Sabtu, 20 Desember 2024 • 19:45</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Studio</span>
+                        <span class="info-value" id="bookingStudio">Studio 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seat Selection -->
+            <div class="seat-selection-card">
+                <div class="screen-container">
+                    <div class="screen">LAYAR</div>
+                    <div class="screen-label">Silahkan pilih kursi yang tersedia di bawah</div>
+                </div>
+
+                <!-- Seat Legend -->
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="seat available"></div>
+                        <span>Tersedia</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat selected"></div>
+                        <span>Dipilih</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat occupied"></div>
+                        <span>Terisi</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat vip available"></div>
+                        <span>VIP</span>
+                    </div>
+                </div>
+
+                <!-- VIP Section Notice -->
+                <div class="vip-section">
+                    <div class="vip-notice">⭐ AREA VIP - Pengalaman menonton premium</div>
+                </div>
+
+                <!-- Seats Layout -->
+                <div class="seats-layout" id="seatsLayout">
+                    <!-- Seats will be generated dynamically -->
+                </div>
+
+                <!-- Selected Seats & Price Summary -->
+                <div class="selected-seats-info">
+                    <h3>🪑 Kursi yang Dipilih</h3>
+                    <div class="selected-seats-list" id="selectedSeatsList">
+                        <div class="no-seats">Belum ada kursi yang dipilih</div>
+                    </div>
+                    
+                    <div class="price-summary">
+                        <div class="price-item">
+                            <span class="price-label">Harga Tiket:</span>
+                            <span class="price-value" id="ticketPrice">Rp 50,000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Jumlah Kursi:</span>
+                            <span class="price-value" id="seatCount">0</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Biaya Layanan:</span>
+                            <span class="price-value" id="serviceFee">Rp 2,500</span>
+                        </div>
+                        <div class="price-item price-total">
+                            <span class="price-label">Total Pembayaran:</span>
+                            <span class="price-value" id="totalPrice">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-outline" onclick="goBack()">
+                        <span>Kembali</span>
+                    </button>
+                    <button class="btn btn-primary" id="continueBtn" onclick="proceedToPayment()" disabled>
+                        <span>Lanjut ke Pembayaran</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data kursi dan konfigurasi
+        const seatConfig = {
+            rows: [
+                { label: 'A', type: 'regular', seats: 12, vip: false },
+                { label: 'B', type: 'regular', seats: 12, vip: false },
+                { label: 'C', type: 'regular', seats: 12, vip: false },
+                { label: 'D', type: 'regular', seats: 12, vip: false },
+                { label: 'E', type: 'regular', seats: 12, vip: false },
+                { label: 'F', type: 'vip', seats: 12, vip: true },
+                { label: 'G', type: 'vip', seats: 12, vip: true },
+                { label: 'H', type: 'vip', seats: 8, vip: true }
+            ],
+            price: {
+                regular: 50000,
+                vip: 75000
+            },
+            serviceFee: 2500,
+            maxSeats: 6
+        };
+
+        let selectedSeats = [];
+        let occupiedSeats = [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSeatSelection();
+            loadBookingData();
+            generateOccupiedSeats(); // Generate random occupied seats for demo
+            generateSeatLayout();
+            updatePriceSummary();
+        });
+
+        function initializeSeatSelection() {
+            // Initialize from URL parameters or localStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingData = JSON.parse(localStorage.getItem('anemaBookingData')) || {
+                movie: urlParams.get('movie') || 'Avatar: The Way of Water',
+                cinema: urlParams.get('cinema') || 'ANEMA Plaza Senayan',
+                date: urlParams.get('date') || '20 Desember 2024',
+                time: urlParams.get('time') || '19:45',
+                studio: urlParams.get('studio') || 'Studio 3'
+            };
+
+            // Save to localStorage for persistence
+            localStorage.setItem('anemaBookingData', JSON.stringify(bookingData));
+        }
+
+        function loadBookingData() {
+            const bookingData = JSON.parse(localStorage.getItem('anemaBookingData')) || {};
+            
+            document.getElementById('bookingMovie').textContent = bookingData.movie || 'Avatar: The Way of Water';
+            document.getElementById('bookingCinema').textContent = bookingData.cinema || 'ANEMA Plaza Senayan';
+            document.getElementById('bookingDateTime').textContent = 
+                `${bookingData.date || '20 Desember 2024'} • ${bookingData.time || '19:45'}`;
+            document.getElementById('bookingStudio').textContent = bookingData.studio || 'Studio 3';
+        }
+
+        function generateOccupiedSeats() {
+            // Generate random occupied seats for demo (30% of seats)
+            seatConfig.rows.forEach(row => {
+                for (let i = 1; i <= row.seats; i++) {
+                    if (Math.random() < 0.3) {
+                        occupiedSeats.push(`${row.label}${i}`);
+                    }
+                }
+            });
+        }
+
+        function generateSeatLayout() {
+            const seatsLayout = document.getElementById('seatsLayout');
+            seatsLayout.innerHTML = '';
+
+            seatConfig.rows.forEach(rowConfig => {
+                const rowElement = document.createElement('div');
+                rowElement.className = `seat-row ${rowConfig.vip ? 'vip-row' : ''}`;
+
+                // Add row label
+                const rowLabel = document.createElement('div');
+                rowLabel.className = `row-label ${rowConfig.vip ? 'vip' : ''}`;
+                rowLabel.textContent = rowConfig.label;
+                rowElement.appendChild(rowLabel);
+
+                // Add seats for left section
+                for (let i = 1; i <= rowConfig.seats / 2; i++) {
+                    createSeatElement(rowElement, rowConfig, i);
+                }
+
+                // Add aisle
+                const aisle = document.createElement('div');
+                aisle.className = 'aisle-label';
+                aisle.textContent = 'AISLE';
+                rowElement.appendChild(aisle);
+
+                // Add seats for right section
+                for (let i = rowConfig.seats / 2 + 1; i <= rowConfig.seats; i++) {
+                    createSeatElement(rowElement, rowConfig, i);
+                }
+
+                seatsLayout.appendChild(rowElement);
+            });
+        }
+
+        function createSeatElement(rowElement, rowConfig, seatNumber) {
+            const seatElement = document.createElement('div');
+            const seatId = `${rowConfig.label}${seatNumber}`;
+            const isOccupied = occupiedSeats.includes(seatId);
+            const isSelected = selectedSeats.includes(seatId);
+            
+            seatElement.className = `seat ${rowConfig.type} ${isOccupied ? 'occupied' : 'available'} ${isSelected ? 'selected' : ''}`;
+            seatElement.textContent = seatNumber;
+            seatElement.dataset.seatId = seatId;
+            seatElement.dataset.type = rowConfig.type;
+            seatElement.dataset.price = rowConfig.vip ? seatConfig.price.vip : seatConfig.price.regular;
+            
+            if (!isOccupied) {
+                seatElement.addEventListener('click', () => toggleSeatSelection(seatId, rowConfig.type));
+            }
+            
+            rowElement.appendChild(seatElement);
+        }
+
+        function toggleSeatSelection(seatId, seatType) {
+            const seatElement = document.querySelector(`[data-seat-id="${seatId}"]`);
+            const isSelected = selectedSeats.includes(seatId);
+
+            if (isSelected) {
+                // Deselect seat
+                selectedSeats = selectedSeats.filter(seat => seat !== seatId);
+                seatElement.classList.remove('selected');
+                seatElement.classList.add('available');
+            } else {
+                // Select seat (check max limit)
+                if (selectedSeats.length >= seatConfig.maxSeats) {
+                    showNotification(`Maksimal ${seatConfig.maxSeats} kursi dapat dipilih dalam satu transaksi.`, 'warning');
+                    return;
+                }
+                
+                selectedSeats.push(seatId);
+                seatElement.classList.remove('available');
+                seatElement.classList.add('selected');
+            }
+
+            updateSelectedSeatsDisplay();
+            updatePriceSummary();
+            updateContinueButton();
+        }
+
+        function updateSelectedSeatsDisplay() {
+            const selectedSeatsList = document.getElementById('selectedSeatsList');
+            
+            if (selectedSeats.length === 0) {
+                selectedSeatsList.innerHTML = '<div class="no-seats">Belum ada kursi yang dipilih</div>';
+                return;
+            }
+
+            selectedSeatsList.innerHTML = selectedSeats.map(seatId => {
+                const seatType = document.querySelector(`[data-seat-id="${seatId}"]`).dataset.type;
+                const seatPrice = seatType === 'vip' ? seatConfig.price.vip : seatConfig.price.regular;
+                
+                return `
+                    <div class="selected-seat-badge">
+                        ${seatId} (${seatType.toUpperCase()})
+                        <button class="remove-seat" onclick="removeSeat('${seatId}')">×</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function removeSeat(seatId) {
+            const seatElement = document.querySelector(`[data-seat-id="${seatId}"]`);
+            if (seatElement) {
+                seatElement.classList.remove('selected');
+                seatElement.classList.add('available');
+            }
+            
+            selectedSeats = selectedSeats.filter(seat => seat !== seatId);
+            updateSelectedSeatsDisplay();
+            updatePriceSummary();
+            updateContinueButton();
+        }
+
+        function updatePriceSummary() {
+            const seatCount = selectedSeats.length;
+            const regularSeats = selectedSeats.filter(seat => {
+                return document.querySelector(`[data-seat-id="${seat}"]`).dataset.type === 'regular';
+            }).length;
+            const vipSeats = selectedSeats.filter(seat => {
+                return document.querySelector(`[data-seat-id="${seat}"]`).dataset.type === 'vip';
+            }).length;
+
+            const regularTotal = regularSeats * seatConfig.price.regular;
+            const vipTotal = vipSeats * seatConfig.price.vip;
+            const subtotal = regularTotal + vipTotal;
+            const total = subtotal + (seatCount > 0 ? seatConfig.serviceFee : 0);
+
+            document.getElementById('seatCount').textContent = seatCount;
+            document.getElementById('ticketPrice').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('serviceFee').textContent = `Rp ${seatCount > 0 ? seatConfig.serviceFee.toLocaleString('id-ID') : '0'}`;
+            document.getElementById('totalPrice').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function updateContinueButton() {
+            const continueBtn = document.getElementById('continueBtn');
+            continueBtn.disabled = selectedSeats.length === 0;
+        }
+
+        // Fungsi proceedToPayment yang diperbarui
+        function proceedToPayment() {
+            if (selectedSeats.length === 0) {
+                showNotification('Pilih setidaknya satu kursi sebelum melanjutkan.', 'warning');
+                return;
+            }
+
+            // Validasi data booking
+            const bookingData = JSON.parse(localStorage.getItem('anemaBookingData')) || {};
+            if (!bookingData.movie || !bookingData.cinema || !bookingData.date || !bookingData.time) {
+                showNotification('Data booking tidak lengkap! Silakan kembali ke halaman booking.', 'error');
+                setTimeout(() => {
+                    window.location.href = 'booking.html';
+                }, 2000);
+                return;
+            }
+
+            // Calculate total price
+            const regularSeats = selectedSeats.filter(seat => {
+                return document.querySelector(`[data-seat-id="${seat}"]`).dataset.type === 'regular';
+            }).length;
+            const vipSeats = selectedSeats.filter(seat => {
+                return document.querySelector(`[data-seat-id="${seat}"]`).dataset.type === 'vip';
+            }).length;
+
+            const regularTotal = regularSeats * seatConfig.price.regular;
+            const vipTotal = vipSeats * seatConfig.price.vip;
+            const subtotal = regularTotal + vipTotal;
+            const total = subtotal + seatConfig.serviceFee;
+
+            // Update booking data dengan informasi kursi dan harga
+            bookingData.selectedSeats = selectedSeats;
+            bookingData.seatCount = selectedSeats.length;
+            bookingData.totalPrice = total;
+            bookingData.subtotal = subtotal;
+            bookingData.serviceFee = seatConfig.serviceFee;
+            bookingData.seatDetails = selectedSeats.map(seatId => {
+                const seatElement = document.querySelector(`[data-seat-id="${seatId}"]`);
+                return {
+                    id: seatId,
+                    type: seatElement.dataset.type,
+                    price: parseInt(seatElement.dataset.price)
+                };
+            });
+
+            // Simpan data booking yang diperbarui
+            localStorage.setItem('anemaBookingData', JSON.stringify(bookingData));
+
+            // Tampilkan notifikasi dan redirect
+            showNotification('Mengarahkan ke halaman pembayaran...', 'success');
+            
+            // Delay sebentar sebelum redirect untuk UX yang lebih baik
+            setTimeout(() => {
+                window.location.href = 'payment.html';
+            }, 1500);
+        }
+
+        function calculateTotalPrice() {
+            const seatCount = selectedSeats.length;
+            const regularSeats = selectedSeats.filter(seat => {
+                return document.querySelector(`[data-seat-id="${seat}"]`).dataset.type === 'regular';
+            }).length;
+            const vipSeats = selectedSeats.filter(seat => {
+                return document.querySelector(`[data-seat-id="${seat}"]`).dataset.type === 'vip';
+            }).length;
+
+            const regularTotal = regularSeats * seatConfig.price.regular;
+            const vipTotal = vipSeats * seatConfig.price.vip;
+            return regularTotal + vipTotal + (seatCount > 0 ? seatConfig.serviceFee : 0);
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            document.querySelectorAll('.notification').forEach(notification => {
+                notification.remove();
+            });
+
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${getNotificationColor(type)};
+                color: ${type === 'warning' ? '#212529' : 'white'};
+                padding: 15px 20px;
+                border-radius: 8px;
+                font-weight: 600;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        function getNotificationColor(type) {
+            const colors = {
+                success: '#28a745',
+                error: '#dc3545',
+                warning: '#ffc107',
+                info: '#17a2b8'
+            };
+            return colors[type] || colors.info;
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                goBack();
+            }
+        });
+    </script>
+</body>
+</html>

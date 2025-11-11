@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Berhasil - ANEMA</title>
+    <link rel="stylesheet" href="/ANEMA/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <style>
+        .success-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .success-header {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .success-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .success-header p {
+            margin: 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .ticket-container {
+            padding: 40px;
+        }
+
+        .ticket-card {
+            border: 3px solid #e1e1e1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cinema-logo h2 {
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .cinema-logo p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .ticket-status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .ticket-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .ticket-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .qr-section {
+            background: #f8f9fa;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 2px dashed #e1e1e1;
+        }
+
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .qr-placeholder {
+            text-align: center;
+            font-family: monospace;
+            font-size: 8px;
+            line-height: 1;
+            color: #333;
+        }
+
+        .qr-text {
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+
+        .ticket-info {
+            padding: 40px;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-section h4 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 8px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .info-value.seats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: flex-end;
+        }
+
+        .seat-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .ticket-footer {
+            background: #fff3cd;
+            padding: 25px;
+            border-top: 2px dashed #ffc107;
+        }
+
+        .important-notes h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .important-notes ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .important-notes li {
+            padding: 8px 0;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .important-notes li::before {
+            content: '➤';
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a50;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #6c757d;
+            color: #6c757d;
+        }
+
+        .btn-outline:hover {
+            background: #6c757d;
+            color: white;
+        }
+
+        .download-options {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .download-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: confetti-fall 5s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .booking-summary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="success-page">
+        <div class="success-container">
+            <!-- Success Header -->
+            <div class="success-header">
+                <div class="success-icon">🎉</div>
+                <h1>Pembayaran Berhasil!</h1>
+                <p>Tiket Anda sudah aktif dan siap digunakan</p>
+            </div>
+
+            <!-- Ticket Content -->
+            <div class="ticket-container">
+                <!-- Booking Summary -->
+                <div class="booking-summary">
+                    <h3 style="margin-bottom: 15px; color: #333;">Ringkasan Booking</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span>ID Booking:</span>
+                            <span id="summaryBookingId">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tanggal Booking:</span>
+                            <span id="summaryBookingDate">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Metode Pembayaran:</span>
+                            <span id="summaryPaymentMethod">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total Pembayaran:</span>
+                            <span id="summaryTotalPrice">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E-Ticket -->
+                <div class="ticket-card">
+                    <div class="ticket-header">
+                        <div class="cinema-logo">
+                            <h2>ANEMA</h2>
+                            <p>Absolute Cinema</p>
+                        </div>
+                        <div class="ticket-status">
+                            ✅ TIKET AKTIF
+                        </div>
+                    </div>
+
+                    <div class="ticket-content">
+                        <!-- QR Code Section -->
+                        <div class="qr-section">
+                            <div class="qr-code">
+                                <div class="qr-placeholder">
+                                    █████████████████████████████████████████████████████<br>
+                                    ███ █████ ██  █████ ███  ████  ███ █ ███ ███ █████ ███<br>
+                                    █████████████████████████████████████████████████████<br>
+                                    █████████████████████████████████████████████████████<br>
+                                    ███ █████ ██  █████ ███  ████  ███ █ ███ ███ █████ ███<br>
+                                    █████████████████████████████████████████████████████<br>
+                                </div>
+                            </div>
+                            <div class="qr-text">SCAN UNTUK MASUK</div>
+                            
+                            <div class="download-options">
+                                <button class="download-btn" onclick="downloadTicket()">
+                                    📥 Download PDF
+                                </button>
+                                <button class="download-btn" onclick="saveToGallery()">
+                                    📷 Simpan Gambar
+                                </button>
+                                <button class="download-btn" onclick="shareTicket()">
+                                    📤 Bagikan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Information -->
+                        <div class="ticket-info">
+                            <!-- Movie Details -->
+                            <div class="info-section">
+                                <h4>🎬 Detail Film</h4>
+                                <div class="info-item">
+                                    <span class="info-label">Judul Film</span>
+                                    <span class="info-value" id="ticketMovie">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Genre</span>
+                                    <span class="info-value" id="ticketGenre">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Durasi</span>
+                                    <span class="info-value" id="ticketDuration">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Rating</span>
+                                    <span class="info-value" id="ticketRating">-</span>
+                                </div>
+                            </div>
+
+                            <!-- Showtime Details -->
+                            <div class="info-section">
+                                <h4>📅 Detail Tayang</h4>
+                                <div class="info-item">
+                                    <span class="info-label">Bioskop</span>
+                                    <span class="info-value" id="ticketCinema">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Studio</span>
+                                    <span class="info-value" id="ticketStudio">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Tanggal & Jam</span>
+                                    <span class="info-value" id="ticketShowtime">-</span>
+                                </div>
+                            </div>
+
+                            <!-- Ticket Details -->
+                            <div class="info-section">
+                                <h4>🎫 Detail Tiket</h4>
+                                <div class="info-item">
+                                    <span class="info-label">Kursi</span>
+                                    <span class="info-value seats" id="ticketSeats">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Jumlah Tiket</span>
+                                    <span class="info-value" id="ticketQuantity">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Harga</span>
+                                    <span class="info-value" id="ticketPrice">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Notes -->
+                    <div class="ticket-footer">
+                        <div class="important-notes">
+                            <h4>📢 Informasi Penting:</h4>
+                            <ul>
+                                <li>Datang 15 menit sebelum film dimulai</li>
+                                <li>Tunjukkan QR code ini di loket masuk</li>
+                                <li>Tiket hanya berlaku untuk satu kali penggunaan</li>
+                                <li>Tidak dapat dibatalkan atau refund</li>
+                                <li>Dilarang merekam film selama pemutaran</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="/ANEMA/index.html" class="btn btn-primary">
+                        🏠 Kembali ke Home
+                    </a>
+                    <a href="/ANEMA/index.html" class="btn btn-secondary" onclick="goToMyTickets()">
+                        📋 Lihat di Tiket Saya
+                    </a>
+                    <button class="btn btn-outline" onclick="bookAnother()">
+                        🎬 Pesan Film Lain
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let bookingData = {};
+        let ticketData = {};
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBookingData();
+            createConfetti();
+            playSuccessSound();
+        });
+
+        function loadBookingData() {
+            const savedData = localStorage.getItem('anemaBookingData');
+            if (savedData) {
+                bookingData = JSON.parse(savedData);
+                updateTicketDisplay();
+                saveToTicketHistory();
+            } else {
+                showError('Data tiket tidak ditemukan!');
+            }
+        }
+
+        function updateTicketDisplay() {
+            // Update booking summary
+            document.getElementById('summaryBookingId').textContent = bookingData.bookingId || generateBookingId();
+            document.getElementById('summaryBookingDate').textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('summaryPaymentMethod').textContent = bookingData.paymentMethod || 'Transfer Bank BCA';
+            document.getElementById('summaryTotalPrice').textContent = `Rp ${(bookingData.totalPrice || 0).toLocaleString('id-ID')}`;
+
+            // Update ticket details
+            document.getElementById('ticketMovie').textContent = bookingData.movie || '-';
+            document.getElementById('ticketGenre').textContent = bookingData.genre || 'Action, Adventure';
+            document.getElementById('ticketDuration').textContent = bookingData.duration || '120 menit';
+            document.getElementById('ticketRating').textContent = bookingData.rating || 'PG-13';
+            document.getElementById('ticketCinema').textContent = bookingData.cinema || '-';
+            document.getElementById('ticketStudio').textContent = bookingData.studio || '-';
+            
+            // Format showtime
+            if (bookingData.date && bookingData.time) {
+                const date = new Date(bookingData.date);
+                const formattedDate = date.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                document.getElementById('ticketShowtime').textContent = `${formattedDate} • ${bookingData.time}`;
+            }
+
+            // Update seats
+            const seatsContainer = document.getElementById('ticketSeats');
+            if (bookingData.selectedSeats && bookingData.selectedSeats.length > 0) {
+                seatsContainer.innerHTML = bookingData.selectedSeats.map(seat => 
+                    `<span class="seat-badge">${seat}</span>`
+                ).join('');
+            }
+
+            document.getElementById('ticketQuantity').textContent = bookingData.seatCount || '0';
+            document.getElementById('ticketPrice').textContent = `Rp ${(bookingData.totalPrice || 0).toLocaleString('id-ID')}`;
+        }
+
+        function generateBookingId() {
+            return 'BK' + new Date().getTime().toString().slice(-8);
+        }
+
+        function saveToTicketHistory() {
+            // Create ticket data
+            ticketData = {
+                id: 'T' + new Date().getTime().toString().slice(-8),
+                bookingId: bookingData.bookingId || generateBookingId(),
+                movie: bookingData.movie,
+                cinema: bookingData.cinema,
+                date: bookingData.date,
+                time: bookingData.time,
+                studio: bookingData.studio,
+                seats: bookingData.selectedSeats || [],
+                seatCount: bookingData.seatCount || 0,
+                totalPrice: bookingData.totalPrice || 0,
+                status: 'active',
+                purchaseDate: new Date().toISOString(),
+                qrCode: generateQRCodeData(),
+                genre: bookingData.genre,
+                duration: bookingData.duration,
+                rating: bookingData.rating
+            };
+
+            // Get existing tickets
+            const existingTickets = JSON.parse(localStorage.getItem('anemaTickets') || '[]');
+            
+            // Add new ticket
+            existingTickets.unshift(ticketData);
+            
+            // Keep only last 20 tickets
+            if (existingTickets.length > 20) {
+                existingTickets.pop();
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('anemaTickets', JSON.stringify(existingTickets));
+            
+            // Set flag untuk auto-open tab tiket
+            localStorage.setItem('anemaOpenTicketsTab', 'true');
+            localStorage.setItem('anemaLastBookingId', ticketData.bookingId);
+            
+            console.log('Ticket saved to history:', ticketData);
+        }
+
+        function generateQRCodeData() {
+            return {
+                bookingId: bookingData.bookingId || generateBookingId(),
+                movie: bookingData.movie,
+                cinema: bookingData.cinema,
+                date: bookingData.date,
+                time: bookingData.time,
+                seats: bookingData.selectedSeats || [],
+                timestamp: new Date().getTime()
+            };
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 30);
+            }
+        }
+
+        function playSuccessSound() {
+            // In a real app, you would play a success sound here
+            console.log('🎵 Success sound played');
+        }
+
+        function downloadTicket() {
+            alert('Fitur download PDF akan segera tersedia!');
+            // In real implementation, generate and download PDF
+        }
+
+        function saveToGallery() {
+            alert('Fitur simpan ke galeri akan segera tersedia!');
+            // In real implementation, save ticket as image
+        }
+
+        function shareTicket() {
+            if (navigator.share) {
+                navigator.share({
+                    title: `Tiket ${bookingData.movie} - ANEMA Cinema`,
+                    text: `Saya sudah booking tiket ${bookingData.movie} di ANEMA Cinema!`,
+                    url: window.location.href
+                });
+            } else {
+                alert('Berbagi tidak didukung di browser ini. Silakan copy link secara manual.');
+            }
+        }
+
+        // Fungsi untuk pergi ke Tiket Saya
+        function goToMyTickets() {
+            // Set flag untuk membuka tab Tiket Saya
+            localStorage.setItem('anemaOpenTicketsTab', 'true');
+            
+            // Simpan data tiket terbaru untuk refresh
+            if (ticketData.bookingId) {
+                localStorage.setItem('anemaLastBookingId', ticketData.bookingId);
+            }
+            
+            // Redirect ke home
+            window.location.href = '../index.html';
+        }
+
+        function bookAnother() {
+            // Clear current booking data but keep user data
+            const userData = JSON.parse(localStorage.getItem('anemaUser'));
+            localStorage.removeItem('anemaBookingData');
+            localStorage.removeItem('anemaOpenTicketsTab');
+            localStorage.removeItem('anemaLastBookingId');
+            
+            if (userData) {
+                localStorage.setItem('anemaUser', JSON.stringify(userData));
+            }
+            
+            window.location.href = 'booking.html';
+        }
+
+        function showError(message) {
+            alert(message);
+            window.location.href = '../index.html';
+        }
+
+        // Auto-redirect to home after 2 minutes
+        setTimeout(() => {
+            window.location.href = '../index.html';
+        }, 120000); // 2 minutes
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semua Film - ANEMA</title>
+    <link rel="stylesheet" href="/ANEMA/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/images/">
+    <style>
+        .movies-page {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .filters-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .filter-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .filter-group select, .filter-group input {
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .movies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .movie-card-detailed {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e1e1e1;
+        }
+        .movie-card-detailed:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .movie-poster {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .movie-info {
+            padding: 25px;
+        }
+        .movie-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #f39c12;
+            font-weight: bold;
+        }
+        .movie-description {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        .movie-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-detail, .btn-book {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-detail {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-book {
+            background: var(--primary-color);
+            color: white;
+        }
+        .btn-detail:hover {
+            background: #5a6268;
+        }
+        .btn-book:hover {
+            background: #e55a50;
+            transform: translateY(-2px);
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        .pagination button {
+            padding: 10px 15px;
+            border: 1px solid #e1e1e1;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .pagination button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        .pagination button:hover:not(.active) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <h1>ANEMA</h1>
+                    <span>Absolute Cinema</span>
+                </div>
+                <div class="user-info">
+                    <button class="logout-btn" onclick="goToHome()">
+                        <span>Kembali ke Home</span>
+                        <i>🏠</i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="movies-page">
+            <div class="page-header">
+                <h1>🎬 Katalog Film ANEMA</h1>
+                <p>Temukan pengalaman menonton terbaik dengan koleksi film terbaru kami</p>
+            </div>
+
+            <div class="filters-section">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="genreFilter">Genre</label>
+                        <select id="genreFilter">
+                            <option value="">Semua Genre</option>
+                            <option value="action">Action</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="horror">Horror</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="romance">Romance</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="ratingFilter">Rating</label>
+                        <select id="ratingFilter">
+                            <option value="">Semua Rating</option>
+                            <option value="G">G - Semua Umur</option>
+                            <option value="PG">PG - Bimbingan Orang Tua</option>
+                            <option value="PG-13">PG-13 - Remaja 13+</option>
+                            <option value="R">R - Dewasa 17+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sortBy">Urutkan</label>
+                        <select id="sortBy">
+                            <option value="latest">Terbaru</option>
+                            <option value="popular">Populer</option>
+                            <option value="rating">Rating Tertinggi</option>
+                            <option value="title">A-Z</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchMovie">Cari Film</label>
+                        <input type="text" id="searchMovie" placeholder="Cari judul film...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="movies-container" id="moviesContainer">
+                <!-- Movies will be loaded here dynamically -->
+            </div>
+
+            <div class="pagination">
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>4</button>
+                <button>5</button>
+                <button>Next →</button>
+            </div>
+        </div>
+
+        <footer class="dashboard-footer">
+            <p>&copy; 2024 Anema - Absolute Cinema. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample movies data
+        const moviesData = [
+            {
+                id: 1,
+                title: "Avatar: The Way of Water",
+                genre: "action",
+                duration: "192 min",
+                rating: "PG-13",
+                imdb: 7.6,
+                poster: "Avatar.png",
+                description: "Jake Sully lives with his newfound family formed on the planet of Pandora. Once a familiar threat returns to finish what was previously started, Jake must work with Neytiri and the army of the Na'vi race to protect their planet.",
+                showtimes: ["10:00", "13:30", "16:45", "19:30", "21:15"]
+            },
+            {
+                id: 2,
+                title: "Spider-Man: No Way Home",
+                genre: "action",
+                duration: "148 min",
+                rating: "PG-13",
+                imdb: 8.2,
+                poster: "https://via.placeholder.com/300x450/dc3545/ffffff?text=Spider-Man",
+                description: "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter to discover what it truly means to be Spider-Man.",
+                showtimes: ["11:00", "14:30", "17:45", "20:30"]
+            },
+            {
+                id: 3,
+                title: "Oppenheimer",
+                genre: "drama",
+                duration: "180 min",
+                rating: "R",
+                imdb: 8.5,
+                poster: "https://via.placeholder.com/300x450/28a745/ffffff?text=Oppenheimer",
+                description: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II. A thrilling narrative about one of history's most enigmatic figures.",
+                showtimes: ["12:00", "15:30", "19:00", "22:15"]
+            },
+            {
+                id: 4,
+                title: "The Batman",
+                genre: "action",
+                duration: "176 min",
+                rating: "PG-13",
+                imdb: 7.8,
+                poster: "https://via.placeholder.com/300x450/6f42c1/ffffff?text=Batman",
+                description: "When a sadistic killer leaves behind a trail of cryptic clues, Batman must uncover the mystery and bring justice to the abuse of power and corruption that has long plagued Gotham City.",
+                showtimes: ["10:30", "14:00", "17:30", "21:00"]
+            },
+            {
+                id: 5,
+                title: "Black Panther: Wakanda Forever",
+                genre: "action",
+                duration: "161 min",
+                rating: "PG-13",
+                imdb: 7.2,
+                poster: "https://via.placeholder.com/300x450/000000/ffffff?text=Black+Panther",
+                description: "The people of Wakanda fight to protect their home from intervening world powers as they mourn the death of King T'Challa and celebrate the legacy he left behind.",
+                showtimes: ["11:30", "15:00", "18:30", "22:00"]
+            },
+            {
+                id: 6,
+                title: "Top Gun: Maverick",
+                genre: "action",
+                duration: "130 min",
+                rating: "PG-13",
+                imdb: 8.3,
+                poster: "https://via.placeholder.com/300x450/ffc107/000000?text=Top+Gun",
+                description: "After thirty years, Maverick is still pushing the envelope as a top naval aviator, but must confront ghosts of his past when he leads TOP GUN's elite graduates on a mission.",
+                showtimes: ["13:00", "16:30", "20:00"]
+            }
+        ];
+
+        // Load movies on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMovies(moviesData);
+            setupFilters();
+        });
+
+        function loadMovies(movies) {
+            const container = document.getElementById('moviesContainer');
+            container.innerHTML = '';
+
+            movies.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card-detailed';
+                movieCard.innerHTML = `
+                    <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <div class="movie-meta">
+                            <span>${movie.genre.toUpperCase()} • ${movie.duration}</span>
+                            <div class="movie-rating">
+                                ⭐ ${movie.imdb}/10
+                            </div>
+                        </div>
+                        <div class="movie-meta">
+                            <span>Rating: ${movie.rating}</span>
+                            <span>${movie.showtimes.length} Sesi</span>
+                        </div>
+                        <p class="movie-description">${movie.description}</p>
+                        <div class="movie-actions">
+                            <button class="btn-detail" onclick="showMovieDetail(${movie.id})">Detail</button>
+                            <button class="btn-book" onclick="bookMovie(${movie.id})">Pesan Tiket</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(movieCard);
+            });
+        }
+
+        function setupFilters() {
+            const genreFilter = document.getElementById('genreFilter');
+            const ratingFilter = document.getElementById('ratingFilter');
+            const sortBy = document.getElementById('sortBy');
+            const searchMovie = document.getElementById('searchMovie');
+
+            [genreFilter, ratingFilter, sortBy, searchMovie].forEach(filter => {
+                filter.addEventListener('change', applyFilters);
+            });
+            searchMovie.addEventListener('input', applyFilters);
+        }
+
+        function applyFilters() {
+            let filteredMovies = [...moviesData];
+
+            // Apply genre filter
+            const genre = document.getElementById('genreFilter').value;
+            if (genre) {
+                filteredMovies = filteredMovies.filter(movie => movie.genre === genre);
+            }
+
+            // Apply rating filter
+            const rating = document.getElementById('ratingFilter').value;
+            if (rating) {
+                filteredMovies = filteredMovies.filter(movie => movie.rating === rating);
+            }
+
+            // Apply search filter
+            const searchTerm = document.getElementById('searchMovie').value.toLowerCase();
+            if (searchTerm) {
+                filteredMovies = filteredMovies.filter(movie => 
+                    movie.title.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Apply sorting
+            const sortBy = document.getElementById('sortBy').value;
+            switch(sortBy) {
+                case 'latest':
+                    filteredMovies.sort((a, b) => b.id - a.id);
+                    break;
+                case 'popular':
+                    filteredMovies.sort((a, b) => b.imdb - a.imdb);
+                    break;
+                case 'rating':
+                    filteredMovies.sort((a, b) => b.imdb - a.imdb);
+                    break;
+                case 'title':
+                    filteredMovies.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+            }
+
+            loadMovies(filteredMovies);
+        }
+
+        function showMovieDetail(movieId) {
+            const movie = moviesData.find(m => m.id === movieId);
+            if (movie) {
+                alert(`Detail Film: ${movie.title}\n\nDeskripsi: ${movie.description}\n\nGenre: ${movie.genre}\nDurasi: ${movie.duration}\nRating: ${movie.rating}\nIMDB: ${movie.imdb}/10`);
+            }
+        }
+
+        function bookMovie(movieId) {
+            // Redirect to booking page or show booking modal
+            window.location.href = `../index.html?movie=${movieId}`;
+        }
+
+        function goToHome() {
+            window.location.href = '/ANEMA/index.html';
+        }
+    </script>
+</body>
+</html>

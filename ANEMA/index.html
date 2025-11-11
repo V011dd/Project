@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anema - Absolute Cinema</title>
+    <link rel="stylesheet" href="/ANEMA/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="logo-animation">
+                <h1 class="logo-text">ANEMA</h1>
+                <p class="logo-subtitle">Absolute Cinema</p>
+            </div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <div class="logo">
+                <h1 class="logo-main">ANEMA</h1>
+                <p class="logo-sub">Absolute Cinema</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Masukkan username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Masukkan password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="userType">Login Sebagai</label>
+                    <select id="userType" name="userType">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">Login</span>
+                    <div class="btn-loader" style="display: none;"></div>
+                </button>
+                
+                <div class="register-link">
+                    Belum punya akun? <a href="#" id="showRegister">Daftar di sini</a>
+                </div>
+
+                
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Container -->
+    <div class="register-container" id="registerContainer" style="display: none;">
+        <div class="register-form">
+            <div class="logo">
+                <h1 class="logo-main">ANEMA</h1>
+                <p class="logo-sub">Daftar Akun Baru</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="regUsername" required placeholder="Pilih username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="regEmail" required placeholder="email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPhone">Nomor Telepon</label>
+                    <input type="tel" id="regPhone" name="regPhone" required placeholder="08xxxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="regPassword" required placeholder="Minimal 8 karakter">
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Konfirmasi Password</label>
+                    <input type="password" id="regConfirmPassword" name="regConfirmPassword" required placeholder="Ulangi password">
+                </div>
+                
+                <button type="submit" class="register-btn">
+                    <span class="btn-text">Daftar</span>
+                    <div class="btn-loader" style="display: none;"></div>
+                </button>
+                
+                <div class="login-link">
+                    Sudah punya akun? <a href="#" id="showLogin">Login di sini</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div class="dashboard-container" id="userDashboard" style="display: none;">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <h1>ANEMA</h1>
+                    <span>Absolute Cinema</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-welcome">
+                        <span id="userWelcome">Selamat datang, User!</span>
+                        <span class="user-points">Poin: <span id="userPoints">150</span></span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="logout-btn" onclick="logout()">
+                            <span>Logout</span>
+                            <i>🚪</i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="#" class="nav-active" data-tab="home">🏠 Beranda</a></li>
+                <li><a href="#" data-tab="movies">🎬 Film Tayang</a></li>
+                 <li><a href="booking.html" class="external-link">🎫 Booking Tiket</a></li>
+                <li><a href="#" data-tab="tickets">📋 Tiket Saya</a></li>
+                <li><a href="#" data-tab="profile">👤 Profil</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content">
+            <!-- Home Tab -->
+            <div id="home-tab" class="tab-content active">
+                <div class="welcome-banner">
+                    <h2>Selamat Datang di ANEMA</h2>
+                    <p>Experience Absolute Cinema - Pengalaman menonton terbaik</p>
+                    <div class="banner-actions">
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎫</div>
+                        <div class="stat-info">
+                            <h3>Tiket Aktif</h3>
+                            <p class="stat-number">2</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <h3>Poin Loyalty</h3>
+                            <p class="stat-number">150</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>Total Booking</h3>
+                            <p class="stat-number">12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎭</div>
+                        <div class="stat-info">
+                            <h3>Film Ditonton</h3>
+                            <p class="stat-number">8</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="now-showing">
+                    <div class="section-header">
+                        <h3>🎭 Sedang Tayang</h3>
+                        <a href="movie.html" class="see-all">Lihat Semua Film →</a>
+                    </div>
+                    <div class="movie-grid" id="homeMoviesGrid">
+                        <!-- Movies will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="cinema-info">
+                    <h3>🏢 Bioskop ANEMA</h3>
+                    <div class="cinema-cards">
+                        <div class="cinema-card">
+                            <h4>ANEMA Plaza Senayan</h4>
+                            <p>📍 Jakarta • 🕒 10:00 - 24:00</p>
+                            <div class="facilities">
+                                <span>Dolby Atmos</span>
+                                <span>4K Laser</span>
+                                <span>Recliner Seats</span>
+                            </div>
+                        </div>
+                        <div class="cinema-card">
+                            <h4>ANEMA Grand Indonesia</h4>
+                            <p>📍 Jakarta • 🕒 10:00 - 24:00</p>
+                            <div class="facilities">
+                                <span>IMAX</span>
+                                <span>3D</span>
+                                <span>VIP Lounge</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movies Tab -->
+            <div id="movies-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>🎬 Film Sedang Tayang</h2>
+                    <div class="header-actions">
+                        <a href="movie.html" class="see-all-btn">🌐 Lihat Semua Film</a>
+                    </div>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="genreFilter">
+                        <option value="">Semua Genre</option>
+                        <option value="action">Action</option>
+                        <option value="drama">Drama</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="horror">Horror</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="latest">Terbaru</option>
+                        <option value="popular">Populer</option>
+                        <option value="rating">Rating Tertinggi</option>
+                    </select>
+                </div>
+                
+                <div class="movies-list" id="moviesList">
+                    <!-- Movies will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Booking Tab -->
+            <div id="booking-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>🎫 Booking Tiket</h2>
+                    <a href="booking.html" class="see-all-btn">🚀 Booking Langsung</a>
+                </div>
+                
+                <div class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="movieSelect">Pilih Film</label>
+                            <select id="movieSelect">
+                                <option value="">-- Pilih Film --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cinemaSelect">Pilih Bioskop</label>
+                            <select id="cinemaSelect">
+                                <option value="">-- Pilih Bioskop --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateSelect">Pilih Tanggal</label>
+                            <input type="date" id="dateSelect">
+                        </div>
+                        <div class="form-group">
+                            <label for="timeSelect">Pilih Jam</label>
+                            <select id="timeSelect">
+                                <option value="">-- Pilih Jam --</option>
+                                <option value="10:00">10:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="16:45">16:45</option>
+                                <option value="19:30">19:30</option>
+                                <option value="21:15">21:15</option>
+                            </select>
+                        </div>
+                    </div>
+        <a href="booking.html" class="book-btn">
+            <span>Booking Tiket Lengkap</span>
+            <i>🚀</i>
+        </a>
+                </div>
+
+                <div class="booking-tips">
+                    <h4>💡 Tips Booking:</h4>
+                    <ul>
+                        <li>Pesan 1-2 hari sebelumnya untuk mendapatkan kursi terbaik</li>
+                        <li>Gunakan kode promo untuk mendapatkan diskon</li>
+                        <li>Datang 15 menit sebelum film dimulai</li>
+                    </ul>
+                </div>
+            </div>
+
+<!-- Di dalam userDashboard -->
+<div id="tickets-tab" class="tab-content">
+    <div class="tab-header">
+        <h2>🎫 Tiket Saya</h2>
+        <p>Kelola dan lihat tiket film Anda</p>
+    </div>
+
+    <!-- Notification for new ticket -->
+    <div id="newTicketNotification" class="notification-banner" style="display: none;">
+        <div class="notification-content">
+            <span>🎉 Tiket baru berhasil dipesan! Film: <span id="newTicketMovie"></span></span>
+            <button onclick="hideNewTicketNotification()" class="notification-close">✕</button>
+        </div>
+    </div>
+
+    <!-- Tickets Stats -->
+    <div id="ticketsStats" class="stats-grid">
+        <!-- Stats akan diisi oleh JavaScript -->
+    </div>
+
+    <!-- Filters and Sorting -->
+    <div class="tickets-controls">
+        <div class="filter-group">
+            <label for="ticketStatusFilter">Filter Status:</label>
+            <select id="ticketStatusFilter" onchange="anemaApp.filterTickets()">
+                <option value="all">Semua Tiket</option>
+                <option value="active">Tiket Aktif</option>
+                <option value="used">Sudah Digunakan</option>
+                <option value="cancelled">Dibatalkan</option>
+            </select>
+        </div>
+        
+        <div class="sort-group">
+            <label for="ticketSortBy">Urutkan:</label>
+            <select id="ticketSortBy" onchange="anemaApp.sortTickets()">
+                <option value="newest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="movie">Nama Film (A-Z)</option>
+                <option value="date">Tanggal Tayang</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Tickets Container -->
+    <div id="ticketsContainer" class="tickets-grid">
+        <!-- Tiket akan diisi oleh JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="noTicketsState" class="empty-state" style="display: none;">
+        <div class="empty-icon">🎬</div>
+        <h3>Belum Ada Tiket</h3>
+        <p>Anda belum memiliki tiket. Pesan tiket pertama Anda sekarang!</p>
+        <button class="btn btn-primary" onclick="anemaApp.switchTab('booking')">
+            Pesan Tiket Sekarang
+        </button>
+    </div>
+</div>
+            <!-- Profile Tab -->
+            <div id="profile-tab" class="tab-content">
+                <h2>👤 Profil Saya</h2>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="avatar">👤</div>
+                        <div class="profile-info">
+                            <h3 id="profileUsername">Username</h3>
+                            <p id="profileEmail">email@example.com</p>
+                            <div class="member-badge">⭐ Member ANEMA</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Booking</span>
+                            <span class="stat-value">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Poin Loyalty</span>
+                            <span class="stat-value">150</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Member Since</span>
+                            <span class="stat-value">Jan 2024</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <h4>Pengaturan Akun</h4>
+                        <div class="action-buttons">
+                            <button class="action-btn">✏️ Edit Profil</button>
+                            <button class="action-btn">🔒 Ubah Password</button>
+                            <button class="action-btn">📧 Notifikasi</button>
+                            <a href="admin.html" class="action-btn admin-btn">⚙️ Admin Panel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Include Seat Selection, Payment, and E-Ticket tabs here -->
+            <!-- (Copy from previous implementation) -->
+        </main>
+
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ANEMA Cinema</h4>
+                    <p>Experience Absolute Cinema - Pengalaman menonton terbaik</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="movie.html">Semua Film</a>
+                    <a href="admin.html">Admin Panel</a>
+                    <a href="booking.html">Booking Langsung</a>
+                    <a href="#" onclick="anemaApp.switchTab('booking')">Booking Tiket</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Bantuan</a>
+                    <a href="#">Kontak</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Anema - Absolute Cinema. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Dashboard (Simplified - Full version in admin.html) -->
+    <div class="dashboard-container" id="adminDashboard" style="display: none;">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <h1>ANEMA</h1>
+                    <span>Admin Dashboard</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-welcome">
+                        <span>Selamat datang, Admin!</span>
+                        <span class="user-points">Role: Super Admin</span>
+                    </div>
+                    <div class="header-actions">
+                        <a href="admin.html" class="header-link">⚙️ Full Admin Panel</a>
+                        <button class="logout-btn" onclick="logout()">
+                            <span>Logout</span>
+                            <i>🚪</i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dashboard-nav">
+            <ul>
+                <li><a href="#" class="nav-active" data-tab="admin-home">📊 Dashboard</a></li>
+                <li><a href="#" data-tab="admin-movies">🎬 Film</a></li>
+                <li><a href="#" data-tab="admin-bookings">🎫 Booking</a></li>
+                <li><a href="admin.html" class="external-link">⚙️ Full Admin Panel</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content">
+            <div id="admin-home-tab" class="tab-content active">
+                <h2>Admin Overview</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Total Pendapatan</h3>
+                        <p class="stat-number">Rp 25.4M</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Booking</h3>
+                        <p class="stat-number">1,247</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Film Aktif</h3>
+                        <p class="stat-number">15</p>
+                    </div>
+                </div>
+                <div class="admin-quick-actions">
+                    <a href="admin.html" class="primary-btn">Buka Full Admin Panel →</a>
+                </div>
+            </div>
+
+            <!-- Other admin tabs can be added here -->
+        </main>
+    </div>
+
+    <script src="/ANEMA/script.js"></script>
+</body>
+</html>
